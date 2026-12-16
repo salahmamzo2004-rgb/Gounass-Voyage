@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17884F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gounass">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<title>Gounass Voyages</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+</head>
+<body>
+<div id="app">
+ <section class="screen on" id="sp" aria-label="Ouverture">
+  <button class="skip" id="skip1">Passer</button>
+  <div class="stars"></div><i class="bird"></i><i class="bird"></i>
+  <div class="brand"><img class="logo" src="assets/icons/logo-app.png" alt="Logo Gounass Voyages"><h1>Gounass Voyages</h1><p>Ton voyage commence ici.</p></div>
+  <div class="lw">Lawol Diamm<small>Bon voyage</small></div>
+  <div class="prog"><i></i></div><div class="hint">Touche l’écran pour continuer</div><button class="start" id="start">Commencer</button>
+  <div class="sun"></div>
+  <svg class="hills" viewBox="0 0 430 90" preserveAspectRatio="none"><path d="M0 90V50Q60 20 120 48T250 40T430 52V90Z" fill="#A9D9B2"/><g fill="#5B9E6E"><rect x="62" y="34" width="9" height="34"/><path d="M60 34l6.5-16 6.5 16z"/><rect x="82" y="46" width="34" height="22"/><path d="M82 46h34l-17-10z"/><rect x="128" y="52" width="26" height="16"/></g><g fill="#5B9E6E"><rect x="332" y="26" width="5" height="40"/><path d="M334 30c-26-4-34 10-40 14 18-14 30-20 40-14zM334 30c26-4 34 10 40 14-18-14-30-20-40-14z"/></g></svg>
+  <div class="ground"></div><div class="road"></div>
+  <div class="sign s1"><b>DAKAR</b></div><div class="sign s2"><b>FOUTA</b></div>
+  <div class="drive" id="drive1"></div>
+ </section>
+
+ <section class="screen" id="ob" aria-label="Présentation">
+  <div class="track" id="track"></div>
+  <div class="dots" id="dots"></div>
+  <button class="cta" id="next">Suivant</button>
+ </section>
+
+ <section class="screen" id="home">
+  <div class="top"><h2>Où vas-tu ?</h2><p>Départs depuis Médina Gounass</p><div class="mini" id="mini"></div></div>
+  <div class="chips" id="chips"></div>
+  <div class="list" id="list"></div>
+ </section>
+
+ <section class="screen" id="seats">
+  <div class="head"><button class="back" id="back" aria-label="Retour">←</button><div><h2 id="sTitle"></h2><div class="sub" id="sSub"></div></div></div>
+  <div class="steps"><span class="on">Départ</span><span class="on">Place</span><span>Billet</span></div>
+  <div class="sbus" id="sbus"></div>
+  <div class="bus"><div class="drv"><span>Avant du minibus</span><div class="steer" title="Chauffeur"></div></div><div class="grid" id="grid"></div></div>
+  <div class="legend"><span><i style="background:var(--free)"></i>Libre</span><span><i style="background:var(--gold)"></i>Ta place</span><span><i style="background:var(--taken)"></i>Prise</span></div>
+  <div class="opt">
+   <div class="drvcard"><span class="av">A</span><div><b>Chauffeur : Alioune</b><div class="sub">Minibus 12 places (exemple)</div></div><a class="call" href="tel:+221000000000" aria-label="Appeler le chauffeur">📞</a></div>
+   <div class="lab">Paiement</div>
+   <div class="pills" id="pays"></div>
+   <div class="dep" id="wavePayBox" data-wave-panel style="margin-top:10px;padding:12px;border-radius:14px;border:1px solid rgba(23,136,79,.25);background:rgba(23,136,79,.06)">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+     <b>Paiement Wave</b>
+     <span class="sub" id="waveAmount" style="font-weight:700">0 F</span>
+    </div>
+    <div class="sub" id="waveInfo" style="margin-top:6px">Sélectionne Wave pour payer ou faire ton dépôt et enregistrer ta réservation.</div>
+    <input class="inp" id="waveRef" placeholder="Référence ou numéro Wave du dépôt (facultatif)" style="margin-top:8px">
+    <button class="go" type="button" id="wavePayBtn" style="margin-top:8px">Payer / Déposer avec Wave</button>
+   </div>
+   <input class="inp" id="who" placeholder="Pour un proche ? Son nom (facultatif)">
+   <input class="inp" id="tel" inputmode="tel" placeholder="Ton numéro pour le rappel WhatsApp (facultatif)">
+  </div>
+  <div class="bar"><button class="all" id="all"></button><div class="tot"><span id="cnt">0 place</span><span id="sum">0 F</span></div><button class="go" id="go" disabled>Réserver</button></div>
+ </section>
+
+ <section class="screen" id="tk">
+  <svg class="ck" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M30 52l14 14 27-30"/></svg>
+  <h2>Place réservée</h2>
+  <div class="ticket" id="ticket"></div>
+  <a class="ghost" id="wa" target="_blank" rel="noopener">Envoyer le billet sur WhatsApp</a>
+  <button class="ghost" id="trkbtn" style="width:100%">📍 Où est le minibus ?</button>
+  <button class="ghost" id="vf" style="width:100%">Vérifier ce billet</button>
+  <button class="ghost" id="home2" style="width:100%">Retour aux départs</button>
+ </section>
+
+ <section class="screen" id="bil"><div class="top"><h2>Mes billets</h2><p>Tes réservations</p></div><div class="list" id="blist"></div></section>
+ <section class="screen" id="tour" aria-label="Visite du minibus"><div class="tbar"><button class="back" id="tclose" aria-label="Fermer">✕</button><div><b>Visite du minibus</b><div class="sub" style="color:var(--mut)">Touche les repères dorés ou glisse pour tourner</div></div></div><div class="stage" id="stage"><div id="tilt"><svg id="tsvg" viewBox="0 0 800 520" role="img" aria-label="Intérieur du minibus"><g id="cam"></g></svg></div><div class="cap" id="cap"></div></div><div class="tcard"><div class="tdots" id="tdots"></div><h3 id="tt"></h3><p id="tp"></p><div class="trow"><button class="pv" id="tprev">Précédent</button><button class="nx" id="tnext">Suivant</button></div></div></section>
+ <section class="screen" id="ver"><div class="top"><h2>Espace gérant</h2><p>Contrôle des billets avant l’embarquement</p></div><div class="list"><button class="all" id="lout" style="display:none">Se déconnecter</button><button class="go" id="scanbtn">Scanner un billet avec la caméra</button><div id="scanbox" style="display:none"><video id="cam2" playsinline muted style="width:100%;border-radius:16px;background:#000"></video><button class="all" id="scanstop">Arrêter le scan</button></div><div class="sub">Ou tape le code du billet :</div><input class="inp" id="vcode" placeholder="Code du billet (ex. GX-4F7K)" autocapitalize="characters"><button class="go" id="vgo">Vérifier</button><div id="vres"></div><h3 style="margin-top:10px">Créer un départ</h3><div class="dep"><select class="inp" id="nline"><option>Dakar</option><option>Fouta</option></select><select class="inp" id="nsens"><option value="out">Départ de Gounass</option><option value="in">Arrivée à Gounass</option></select><input class="inp" id="ndate" type="date"><input class="inp" id="ntime" type="time" value="08:00"><input class="inp" id="nprice" type="number" inputmode="numeric" value="15000" placeholder="Prix par place (F)"><label class="sub"><input type="checkbox" id="nspec"> Départ spécial Daaka</label><div class="sub">Minibus de 12 places.</div><button class="go" id="ncreate">Créer le départ</button><div class="sub" id="nmsg"></div></div>
+ <h3 style="margin-top:10px">Réserver pour un client sans téléphone</h3><div class="dep"><select class="inp" id="adep"></select><input class="inp" id="aname" placeholder="Nom du client"><input class="inp" id="aseats" type="number" min="1" max="12" value="1" inputmode="numeric"><div class="sub">Nombre de places</div><button class="go" id="abook">Réserver et afficher le billet</button><div class="sub" id="amsg"></div></div>
+ <h3 style="margin-top:10px">Départs et passagers</h3><div id="mgr"></div><div class="sub">Le scan par la caméra marche sur les téléphones qui le permettent.</div></div></section>
+ <section class="screen" id="aid"><div class="top"><h2>Aide</h2><p>Comment ça marche</p></div><div class="list">
+  <div class="dep"><h3>Réserver ta place</h3>
+   <div class="stp"><i>1</i><span>Choisis ton départ : Fouta ou Dakar, le jour et l’heure.</span></div>
+   <div class="stp"><i>2</i><span>Touche ta place sur le minibus, ou prends toutes les places libres d’un coup.</span></div>
+   <div class="stp"><i>3</i><span>Choisis comment payer : Wave, Orange Money, ou au chauffeur.</span></div>
+   <div class="stp"><i>4</i><span>Tu reçois ton billet avec ton numéro de place et un QR.</span></div></div>
+  <div class="dep"><h3>Le jour du départ</h3>
+   <div class="stp"><i>1</i><span>Présente-toi 30 minutes avant, à la gare routière de Gounass.</span></div>
+   <div class="stp"><i>2</i><span>Montre ton billet au gérant. Il le vérifie avec ton code ou ton QR.</span></div>
+   <div class="stp"><i>3</i><span>Monte et installe-toi sur ton numéro de place.</span></div></div>
+  <div class="dep"><h3>Annuler et être remboursé</h3>
+   <div class="stp"><i>1</i><span>Va dans l’onglet Billets et touche « Annuler cette réservation ». Ta place est libérée.</span></div>
+   <div class="stp"><i>2</i><span>Plus de 6 h avant le départ : remboursement complet. Moins de 6 h avant : pas de remboursement.</span></div>
+   <div class="stp"><i>3</i><span>Si le départ est annulé (pas assez de passagers, panne) : tu es remboursé en totalité, sans rien faire.</span></div>
+   <div class="stp"><i>4</i><span>Le remboursement revient sur le numéro Wave ou Orange Money utilisé, sous 24 à 48 h. Si tu paies au chauffeur, rien à rembourser.</span></div></div>
+  <div class="dep"><h3>Départ complet ?</h3><div class="sub">Touche le départ puis « Me mettre en liste d’attente ». Si une place se libère, tu la retrouves dans l’onglet Billets avec le bouton « Réserver maintenant ».</div></div>
+  <div class="dep"><h3>Départs spéciaux Daaka</h3><div class="sub">Pendant le Daaka, des départs en plus sont proposés. Ils ont une pastille « Daaka » et un filtre sur l’accueil.</div></div>
+  <div class="dep"><h3>Ta sécurité</h3>
+   <div class="stp"><i>1</i><span>Ton code et ton QR sont personnels : montre-les seulement au gérant.</span></div>
+   <div class="stp"><i>2</i><span>Paie seulement dans l’app ou à la gare, jamais à quelqu’un qui t’appelle.</span></div>
+   <div class="stp"><i>3</i><span>Attache ta ceinture dès que tu t’assois.</span></div>
+   <div class="stp"><i>4</i><span>Tu as perdu ton billet ? Appelle le gérant avec ton nom et ta date de départ.</span></div></div>
+  <div class="dep"><h3>Un problème ?</h3><div class="sub">Appelle le gérant de la gare, il t’aide à réserver, annuler ou retrouver ton billet.</div><a class="all" style="display:block;text-align:center;text-decoration:none" href="tel:+221000000000">Appeler le gérant</a></div>
+ </div></section>
+ <section class="screen" id="trk"><div class="head"><button class="back" id="trkback" aria-label="Retour">←</button><div><h2 id="trkT"></h2><div class="sub" id="trkS"></div></div></div><div class="trkst" id="trkst"></div><div class="stops" id="stops"></div><div class="sub" style="padding:6px 22px 100px" id="trkAt"></div></section>
+ <button class="gbtn" id="sayBtn" aria-label="Écouter">🔊</button><button class="gbtn" id="simpleBtn" aria-label="Mode simple">Aa</button>
+ <section class="screen" id="login"><div class="top"><h2>Connexion gérant</h2><p>Réservé au personnel de la gare</p></div><div class="list"><input class="inp" id="lmail" type="email" placeholder="E-mail du gérant" autocomplete="username"><input class="inp" id="lpw" type="password" placeholder="Mot de passe" autocomplete="current-password"><button class="go" id="lgo">Se connecter</button><div class="sub" id="lmsg" style="min-height:1.4em"></div><button class="all" id="lcancel">Annuler</button></div></section>
+ <div id="toast"></div>
+ <nav class="tabs" id="tabs"><button data-t="home" class="on"><b>🚌</b>Départs</button><button data-t="bil"><b>🎟️</b>Billets</button><button data-t="ver"><b>✅</b>Gérant</button><button data-t="aid"><b>❓</b>Aide</button></nav>
+</div>
+
+<script src="js/config.js" defer></script>
+<script src="js/db.js" defer></script>
+<script src="js/wave.js" defer></script>
+<script src="js/app.js" defer></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

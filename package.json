@@ -1,0 +1,15 @@
+{
+  "name": "gounass-voyages",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application de transport de Médina Gounass",
+  "scripts": {
+    "icones": "npx @capacitor/assets generate --iconBackgroundColor #17884F --iconBackgroundColorDark #0B1A13 --splashBackgroundColor #F7FBF4 --splashBackgroundColorDark #0B1A13",
+    "android:ajouter": "npx cap add android",
+    "android:maj": "npx cap sync android",
+    "android:ouvrir": "npx cap open android",
+    "ios:ajouter": "npx cap add ios",
+    "ios:maj": "npx cap sync ios",
+    "ios:ouvrir": "npx cap open ios"
+  }
+}

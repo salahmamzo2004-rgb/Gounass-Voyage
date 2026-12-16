@@ -1,0 +1,14 @@
+{
+  "appId": "sn.medinagounass.voyage",
+  "appName": "Gounass Voyages",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "backgroundColor": "#F7FBF4"
+    }
+  }
+}
